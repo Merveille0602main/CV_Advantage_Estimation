@@ -1,0 +1,10 @@
+﻿group,scenes,n,advance,stall,regress,unknown,known_scenes,ordinal_scenes,ordinal_pairs,quantity_scenes,quantity_pairs,matched
+all,240,1440,678,41,6,715,133,0,0,7,20,10
+task_0,80,480,262,6,0,212,52,0,0,6,18,3
+task_2,80,480,158,25,0,297,32,0,0,0,0,4
+task_5,80,480,258,10,6,206,49,0,0,1,2,3
+phase_carry,39,234,221,0,0,13,37,0,0,1,1,0
+phase_close_door,24,144,0,6,0,138,1,0,0,0,0,0
+phase_lift,17,102,96,0,6,0,17,0,0,0,0,1
+phase_place,33,198,134,6,0,58,30,0,0,4,13,3
+phase_reach_grasp,127,762,227,29,0,506,48,0,0,2,6,6

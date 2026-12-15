@@ -1,0 +1,8 @@
+/compiled/
+/screen/
+/train/
+/models/
+/logs/
+*.lock
+*.part
+tmp*/

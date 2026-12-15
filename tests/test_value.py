@@ -1,46 +1,48 @@
-import csv
-import json
-import sys
+"""Checkpoint and boundary tests for the same value API used by the critics."""
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+
 import numpy as np
 import torch
-from advantage.cli import main
-from advantage.adapters import write_dataset
-from advantage.synthetic import generate
-from advantage.value import fit_value, ValuePredictor
+
 from advantage.schema import file_hash
+from advantage.targets import n_step_scores
+from advantage.value import ValuePredictor, fit_value
+from tests.trajectory_fixtures import generate
+
 
 class SharedValueTests(unittest.TestCase):
-    def test_mc_train_and_shared_checkpoint_scoring(self):
+    def test_train_and_score_same_checkpoint_at_each_window(self):
         torch.set_num_threads(1)
-        with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory)
-            write_dataset(generate(40,77),root/"data")
-            checkpoint=root/"shared.pt"
-            with patch.object(sys,"argv",["advantage","train",str(root/"data"),"--output",str(checkpoint),"--updates","80"]):
-                main()
-            predictor=ValuePredictor(checkpoint)
-            self.assertEqual(predictor.checkpoint["method"],"mc")
-            self.assertIsNone(predictor.checkpoint["n"])
-            before=file_hash(checkpoint)
-            with patch.object(sys,"argv",["advantage","score",str(root/"data"),"--checkpoint",str(checkpoint),"--output",str(root/"scores.csv")]):
-                main()
-            with (root/"scores.csv").open() as f:
-                rows=list(csv.DictReader(f))
-            self.assertEqual({r["method"] for r in rows},{"n1","n5","n10","n20"})
-            self.assertEqual({r["checkpoint_sha256"] for r in rows},{before})
-            self.assertEqual(file_hash(checkpoint),before)
-            self.assertTrue(all(np.isfinite(float(r["score"])) for r in rows))
+        data = generate(40, 77)
+        episode = data[-1]
+        for method, n in (("mc", 1), ("nstep", 5), ("nstep", 10)):
+            with self.subTest(method=method, n=n), tempfile.TemporaryDirectory() as directory:
+                ckpt = Path(directory) / "value.pt"
+                fit = fit_value(data[:-1], method=method, n=n, updates=25, seed=0)
+                torch.save(fit, ckpt)
+                before = file_hash(ckpt)
+                predictor = ValuePredictor(ckpt)
+                self.assertEqual(predictor.checkpoint["method"], method)
+                self.assertEqual(predictor.checkpoint["n"], None if method == "mc" else n)
+                values = predictor.predict(episode)
+                future = predictor.predict(episode, next_obs=True)
+                for window in (1, 5, 10, 20):
+                    scores = n_step_scores(episode, values, future, window, fit["gamma"])
+                    self.assertEqual(scores.shape, (len(episode),))
+                    self.assertTrue(np.isfinite(scores).all())
+                    self.assertAlmostEqual(scores[-1], episode.reward[-1] - values[-1])
+                self.assertEqual(file_hash(ckpt), before)
 
     def test_mc_rejects_incomplete_return(self):
-        ep=generate(1,10)[0]
-        ep.terminated[-1]=False
-        ep.truncated[-1]=True
-        ep.remaining_steps=ep.remaining_steps+30
-        with self.assertRaisesRegex(ValueError,"truncated"):
-            fit_value([ep],updates=1)
+        ep = generate(1, 10)[0]
+        ep.terminated[-1] = False
+        ep.truncated[-1] = True
+        ep.remaining_steps = ep.remaining_steps + 30
+        with self.assertRaisesRegex(ValueError, "truncated"):
+            fit_value([ep], updates=1)
 
-if __name__ == "__main__": unittest.main()
+
+if __name__ == "__main__":
+    unittest.main()

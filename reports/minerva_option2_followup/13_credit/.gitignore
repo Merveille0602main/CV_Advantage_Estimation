@@ -1,0 +1,8 @@
+/compiled/
+/logs/
+/critics/
+/train/
+/sets/
+tmp*/
+*.lock
+*.part

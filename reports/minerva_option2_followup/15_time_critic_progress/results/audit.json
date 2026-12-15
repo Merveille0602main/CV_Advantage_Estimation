@@ -1,0 +1,35 @@
+{
+  "scenes": 240,
+  "candidates": 1440,
+  "backend": {
+    "WSL": 456,
+    "EGL5090": 984
+  },
+  "assigned_gpu_seconds": 2591,
+  "seeds": 240,
+  "prefix_model_max_error": 0.0,
+  "restored_context_max_error": 0.0,
+  "seen_success": {
+    "20": 0,
+    "40": 0,
+    "60": 29,
+    "100": 330
+  },
+  "seen_scenes": {
+    "20": 0,
+    "40": 0,
+    "60": 7,
+    "100": 57
+  },
+  "model_counts": [
+    54,
+    18
+  ],
+  "file_sha256": {
+    "blind_full.npz": "be20cd238fb15b635e8637abe83ada7ddb069b42aba3759b2f24c83cff0c1e67",
+    "blind_one.npz": "f582024663299dc40ac754af5a1bf32893bd7310c820127e5b881a74e2c3008d",
+    "outcomes.npz": "f056966eb5de9ec50f318dc0ba2a7d3afa5bf7c384854a0f458b5f260004ac0a",
+    "metadata.csv": "5758bc1cc1accaa8ffd37216970705e55785a16c8a5cbfcef15a71a57df03e97",
+    "scores_blind.npz": "be1f95630f33f233334f3fe6722de858e3d0fe2d8b0e8b4c71caaa1e6b66d638"
+  }
+}

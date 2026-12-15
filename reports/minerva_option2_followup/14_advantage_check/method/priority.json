@@ -1,0 +1,110 @@
+[
+  {
+    "t": 0,
+    "kind": "event",
+    "k": 45,
+    "spread": 0.875,
+    "utility": 0.8351637764932563,
+    "uncertainty": 0.036458333333333336,
+    "reason": "success_spread"
+  },
+  {
+    "t": 0,
+    "kind": "event",
+    "k": 36,
+    "spread": 0.125,
+    "utility": 0.12039980732177269,
+    "uncertainty": 0.24479166666666666,
+    "reason": "uncertainty"
+  },
+  {
+    "t": 0,
+    "kind": "ordinary",
+    "k": 36,
+    "spread": 1.0,
+    "utility": 0.9541184971098267,
+    "uncertainty": 0.0546875,
+    "reason": "success_spread"
+  },
+  {
+    "t": 0,
+    "kind": "ordinary",
+    "k": 30,
+    "spread": 0.5,
+    "utility": 0.48131021194604995,
+    "uncertainty": 0.19270833333333334,
+    "reason": "uncertainty"
+  },
+  {
+    "t": 5,
+    "kind": "event",
+    "k": 27,
+    "spread": 0.875,
+    "utility": 0.8238439306358382,
+    "uncertainty": 0.15885416666666666,
+    "reason": "success_spread"
+  },
+  {
+    "t": 5,
+    "kind": "event",
+    "k": 28,
+    "spread": 0.375,
+    "utility": 0.3513728323699422,
+    "uncertainty": 0.1875,
+    "reason": "uncertainty"
+  },
+  {
+    "t": 5,
+    "kind": "ordinary",
+    "k": 25,
+    "spread": 0.625,
+    "utility": 0.5944123314065513,
+    "uncertainty": 0.13020833333333334,
+    "reason": "success_spread"
+  },
+  {
+    "t": 5,
+    "kind": "ordinary",
+    "k": 30,
+    "spread": 0.375,
+    "utility": 0.3427745664739885,
+    "uncertainty": 0.234375,
+    "reason": "uncertainty"
+  },
+  {
+    "t": 2,
+    "kind": "event",
+    "k": 40,
+    "spread": 0.625,
+    "utility": 0.6042148362235067,
+    "uncertainty": 0.08072916666666667,
+    "reason": "success_spread"
+  },
+  {
+    "t": 2,
+    "kind": "event",
+    "k": 32,
+    "spread": 0.375,
+    "utility": 0.35065028901734097,
+    "uncertainty": 0.07552083333333333,
+    "reason": "uncertainty"
+  },
+  {
+    "t": 2,
+    "kind": "ordinary",
+    "k": 26,
+    "spread": 0.5,
+    "utility": 0.47685452793834293,
+    "uncertainty": 0.041666666666666664,
+    "reason": "success_spread"
+  },
+  {
+    "t": 2,
+    "kind": "ordinary",
+    "k": 46,
+    "spread": 0.25,
+    "utility": 0.24260597302504827,
+    "uncertainty": 0.08072916666666667,
+    "reason": "uncertainty"
+  }
+]

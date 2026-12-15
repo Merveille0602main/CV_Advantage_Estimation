@@ -4,7 +4,8 @@ from pathlib import Path
 import numpy as np
 from advantage import Episode, discounted_returns, n_step_targets, n_step_scores, td_targets, td_scores
 from advantage.schema import split_families
-from advantage.synthetic import generate, exact_values
+from tests.trajectory_fixtures import generate, exact_values
+from advantage.targets import lambda_scores
 
 
 def example(truncated=False):
@@ -33,6 +34,20 @@ class TargetTests(unittest.TestCase):
         expected = np.array([.81+.9**3*4, .9+.9**2*4, 1+.9*4])
         np.testing.assert_allclose(n_step_targets(ep, [2,3,4], 100, .9), expected)
         np.testing.assert_allclose(discounted_returns(ep,.9,4), expected)
+
+    def test_lambda_scores_match_weighted_n_step_scores_at_episode_boundaries(self):
+        values = [0.5, 0.6, 0.8]
+        next_values = [0.6, 0.8, 0.4]
+        for truncated in (False, True):
+            ep = example(truncated=truncated)
+            one, two, three = [
+                n_step_scores(ep, values, next_values, n, gamma=0.99) for n in (1, 2, 3)
+            ]
+            for decay in (0.0, 0.5, 0.9, 1.0):
+                with self.subTest(truncated=truncated, decay=decay):
+                    expected = (1 - decay) * one + decay * (1 - decay) * two + decay**2 * three
+                    actual = lambda_scores(ep, values, next_values, gamma=0.99, lambda_=decay)
+                    np.testing.assert_allclose(actual, expected, atol=1e-12, rtol=0)
 
     def test_randomized_reference(self):
         for ep in generate(25, 7):

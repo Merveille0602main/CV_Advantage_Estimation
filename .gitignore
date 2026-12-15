@@ -2,6 +2,11 @@ __pycache__/
 *.egg-info/
 .venv/
 .pytest_cache/
+build/
+dist/
+.env
+
+# Raw datasets and checkpoints are stored locally.
 data/
 artifacts/
 *.npz
@@ -9,9 +14,30 @@ artifacts/
 *.parquet
 *.hdf5
 *.h5
-.env
-!samples/
-!samples/*.parquet
 
-# Versioned small checkpoints from the four-task experiment.
-!reports/samp830_lowdim_v1/models/*.pt
+# These small, immutable arrays are part of the published analysis.
+!reports/minerva_option2_followup/14_advantage_check/results/scores_blind.npz
+!reports/minerva_option2_followup/14_advantage_check/results/outcomes.npz
+
+# Published per-seed scores, without raw observations or checkpoints.
+!reports/minerva_option2_followup/15_time_critic_progress/results/frozen/blind_one.npz
+!reports/minerva_option2_followup/15_time_critic_progress/results/frozen/blind_full.npz
+
+# Local runtime and editor files
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+*.tmp
+*.part
+*.py[cod]
+*.egg
+.coverage
+.mypy_cache/
+.ruff_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*.docx

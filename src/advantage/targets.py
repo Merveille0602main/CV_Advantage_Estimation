@@ -53,14 +53,14 @@ def lambda_targets(ep, next_values, gamma=0.99, lambda_=0.9):
     """TD(lambda) forward return, without eligibility traces.
 
     G_t = r_t + gamma * ((1-lambda) * V(s_{t+1}) + lambda * G_{t+1}), and a
-    terminal transition does not bootstrap. ``next_values[t]`` predicts
-    ``ep.next_obs[t]``, exactly like ``n_step_targets``.
+    terminal transition does not bootstrap. At truncation, the last next-state
+    value supplies the continuation beyond the recorded window.
     """
     v = _inputs(ep, next_values, gamma)
     if not np.isfinite(lambda_) or not 0 <= lambda_ <= 1:
         raise ValueError("lambda must be finite and between zero and one")
     result = np.empty(len(ep), dtype=np.float64)
-    tail = 0.0
+    tail = 0.0 if ep.terminated[-1] else float(v[-1])
     for t in range(len(ep) - 1, -1, -1):
         if ep.terminated[t]:
             tail = float(ep.reward[t])

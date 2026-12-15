@@ -1,0 +1,8 @@
+# Preserve the byte-level checksums of the frozen report across operating systems.
+reports/minerva_option2_followup/14_advantage_check/** -text whitespace=cr-at-eol
+
+reports/minerva_option2_followup/15_time_critic_progress/** -text whitespace=cr-at-eol
+*.sh text eol=lf
+*.sbatch text eol=lf
+*.docx binary
+*.npz binary
