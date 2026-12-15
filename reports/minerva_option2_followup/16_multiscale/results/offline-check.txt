@@ -1,0 +1,18 @@
+----------------------------------------------------------------------
+Ran 16 tests in 0.557s
+
+OK
+completed 24 scenes 119 eligible 57 original reversals
+First versus last {'reference': 'cost90', 'group': 'all', 'n': np.int64(465), 'scenes': np.int64(90), 'flips': np.int64(207), 'flip_scenes': np.int64(80), 'first_correct': np.int64(80), 'last_correct': np.int64(127), 'both_correct': np.int64(166), 'both_wrong': np.int64(80), 'endpoint_ties': np.int64(12), 'last_win': np.float64(0.6135265700483091), 'lo': np.float64(0.5294117647058824), 'hi': np.float64(0.6939655172413793), 'finite_reps': np.int64(10000)}
+Tables {'transitions': 46, 'paths': 782, 'pair_reversals': 138, 'halves': 490, 'seed_agreement': 8, 'window_changes': 230, 'metrics': 640, 'segments': 1440}
+method single_auroc single_ap auroc ap acc gain
+fixed_1s 0.529688 0.588897 0.561832 0.615577 0.551414 0.006254
+fixed_2s 0.532762 0.586962 0.616130 0.651663 0.567591 0.016058
+fixed_3s 0.543858 0.598428 0.630918 0.673621 0.568180 0.019904
+fixed_5s 0.583518 0.610472 0.684953 0.710460 0.544709 0.027641
+equal 0.552723 0.598173 0.678937 0.707956 0.590825 0.026028
+invvar 0.541065 0.599058 0.629419 0.670102 0.578737 0.019196
+phase 0.578813 0.607731 0.696105 0.717332 0.546233 0.022639
+completed 24 scenes 119 eligible 57 original reversals
+21 tables matched
+Offline validation complete.

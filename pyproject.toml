@@ -18,5 +18,6 @@ analysis = ["scipy>=1.9", "matplotlib>=3.5,<4"]
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "reports/minerva_option2_followup/15_time_critic_progress"]
+testpaths = ["tests", "reports/minerva_option2_followup/15_time_critic_progress",
+             "reports/minerva_option2_followup/16_multiscale"]
 pythonpath = ["src"]

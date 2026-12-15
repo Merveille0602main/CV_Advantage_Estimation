@@ -1,0 +1,31 @@
+{
+  "shape": [
+    24,
+    6,
+    5,
+    3,
+    4
+  ],
+  "axes": [
+    "scene",
+    "candidate",
+    "suffix",
+    "training_seed",
+    "steps"
+  ],
+  "control_max_error": 3.5762786865234375e-07,
+  "max_ctx_error": 0.0,
+  "stage15": "be20cd238fb15b635e8637abe83ada7ddb069b42aba3759b2f24c83cff0c1e67",
+  "output": "2b6dd157df3dc784a2571b97d5234a704c80e0d3ae6a2c38ae6d941c586b45f5",
+  "checkpoints": {
+    "0/success_fusion_td5_0.pt": "e7fa3b7461d9d2814dd8b824e60c8204d8b7f3f3b3a66c9749fd9e2f87caa0ea",
+    "0/success_fusion_td5_1.pt": "7b5607388c492129e3e7b76482ff0c4acbf198523d4d3128fc26edd0f1d7a5fa",
+    "0/success_fusion_td5_2.pt": "3723a5eadfe7ddcfeffd79ba3e0c7e9e26fafd97574cb8d5669ae319672bf330",
+    "5/success_fusion_td5_0.pt": "89c41f541a44c41d06a9ed572f91af85a3368eafe87a0a555e0b7f18794f88a6",
+    "5/success_fusion_td5_1.pt": "13ca4c9c2e2fb17cb631f000553a52fdbc36bc9c73735fe9928291d93b5b218e",
+    "5/success_fusion_td5_2.pt": "04d98e75c259dda118a75fb7277adf4e665b90e3e0655477224ffb23859a2363",
+    "2/success_fusion_td5_0.pt": "96ac5bb9408c6b3d8f6a3a588d271f21c4f56ddfd462a25de44ea3a6f602d006",
+    "2/success_fusion_td5_1.pt": "c36cc320912482cc2eb516d9b2277890406b5fab2b0c4f6e21a0221a0e83f37f",
+    "2/success_fusion_td5_2.pt": "c64384c77d3df82851d00880d19383fbf76680d93ace35a81614930ac445dc85"
+  }
+}

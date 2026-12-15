@@ -1,0 +1,10 @@
+shard,partition,experiment,state,elapsed_seconds
+0,gpu_5090,repeated_policy,COMPLETED,165
+1,gpu_5090,repeated_policy,COMPLETED,132
+2,gpu_5090,repeated_policy,COMPLETED,153
+3,gpu_5090,repeated_policy,COMPLETED,136
+4,gpu_5090,repeated_policy,COMPLETED,118
+5,gpu_5090,repeated_policy,COMPLETED,128
+,gpu_4090,blend_and_physical_first_pass,FAILED,74
+,gpu_5090,repeated_scoring_and_replay,COMPLETED,234
+,gpu_5090,physical_resume_and_conflicts,COMPLETED,266

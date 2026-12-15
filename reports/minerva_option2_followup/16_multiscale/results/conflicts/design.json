@@ -1,0 +1,42 @@
+{
+  "sha256": {
+    "blind_full.npz": "be20cd238fb15b635e8637abe83ada7ddb069b42aba3759b2f24c83cff0c1e67",
+    "progress_labels.csv": "839b95e47b8f36f8edce1e59114f97fd2b68e2604719f9d23573c11aca020abd",
+    "outcomes.npz": "f056966eb5de9ec50f318dc0ba2a7d3afa5bf7c384854a0f458b5f260004ac0a",
+    "metadata.csv": "5758bc1cc1accaa8ffd37216970705e55785a16c8a5cbfcef15a71a57df03e97",
+    "analyze15.py": "ad68ed13c610224a7de841497b5d6c1c49bcd5a7a79446f339505950560f9bfc",
+    "additional_progress": "3e6931ec4a4a3da6c22264b7c888bb5cf862e72ba2b48d49058f7702f1822237"
+  },
+  "score_h": [
+    20,
+    40,
+    60,
+    100
+  ],
+  "progress_rows": {
+    "20": 1440,
+    "40": 1440,
+    "60": 1440,
+    "100": 1440
+  },
+  "reps": 10000,
+  "model": "success_5, arithmetic mean of 3 training seeds",
+  "cohort": "240 held-out scenes, 6 one-second candidates each. Longer scores include the original policy.",
+  "paths": "C correct, E error, T tie. Signed by relative position to the six-candidate mean. Blank outside cost90 eligibility in segments.",
+  "transitions": "Endpoint sign changes among segments at least 0.02 from the 8-round scene mean. first_correct and last_correct count only flips. Endpoint ties reported separately. last_win is the proportion of flips won by the later score.",
+  "pairs": "Each unordered within-scene pair counted once. Exclude reference ties. Small reference gap below 0.02. Reversals exclude predicted ties. Pair totals are micro counts, not equal-scene rank accuracy.",
+  "halves": "35 unordered 4-versus-4 splits. Same split for all candidates. Subsets fixed by full 8-round reference. Strong if both halves clear 0.02. These splits are dependent, not independent replicates.",
+  "metrics": "cost90 and success use the same 0.02 rule separately. Progress is positive for advance, negative for stall or regression. Unknown excluded. Single uses raw scores. common_progress requires all supplied progress windows known, plus eligibility for the row's own reference. Blank when a class is missing.",
+  "intervals": "Paired percentile 95% by scene within task, source and sampling strata. For metrics, lo and hi describe differences from 20 steps. For transitions and reversals they describe last_win. Uncorrected. Zero finite_reps means unavailable or not computed.",
+  "units": "h counts raw steps at 20 Hz. index and j are zero-based. phase fixed at shared start.",
+  "tables": {
+    "transitions": 46,
+    "paths": 782,
+    "pair_reversals": 138,
+    "halves": 490,
+    "seed_agreement": 8,
+    "window_changes": 230,
+    "metrics": 640,
+    "segments": 1440
+  }
+}

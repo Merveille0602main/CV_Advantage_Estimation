@@ -1,0 +1,38 @@
+{
+  "horizons": [
+    20,
+    40,
+    60,
+    100
+  ],
+  "baseline": "fixed_5s",
+  "bootstrap_reps": 10000,
+  "seed": 151217,
+  "epsilon": 1e-06,
+  "sha256": {
+    "blind_full.npz": "be20cd238fb15b635e8637abe83ada7ddb069b42aba3759b2f24c83cff0c1e67",
+    "progress_labels.csv": "839b95e47b8f36f8edce1e59114f97fd2b68e2604719f9d23573c11aca020abd",
+    "metadata.csv": "5758bc1cc1accaa8ffd37216970705e55785a16c8a5cbfcef15a71a57df03e97",
+    "outcomes.npz": "f056966eb5de9ec50f318dc0ba2a7d3afa5bf7c384854a0f458b5f260004ac0a"
+  },
+  "rules": [
+    "Frozen pure-success TD-5. Average three seeds at each horizon.",
+    "Each score uses one clip. Four windows share one continuation.",
+    "equal averages all four window scores.",
+    "invvar normalizes 1 / (sample variance across seeds + epsilon) over windows per clip.",
+    "Seed spread is not calibrated uncertainty. The windows are correlated.",
+    "phase uses 1 s for carry and 5 s elsewhere, using privileged phase at start.",
+    "All analyses are exploratory on previously inspected scenes. No new model fitting.",
+    "no_success_5s is a postselected sensitivity check."
+  ],
+  "metrics": [
+    "Reference is mean cost90 over eight paired continuations per clip.",
+    "rows and pos count clips with absolute deviation from scene mean at least 0.02 and positive labels among those clips.",
+    "auroc and ap center six scores per scene. single_auroc and single_ap use raw scores with the same labels.",
+    "acc averages over valid scenes after averaging non-tied reference pairs per scene. Model ties count half. strong requires pair gap at least 0.02.",
+    "gain and success_gain average over all n scenes. Best-scoring clips share ties and are compared to uniform choice.",
+    "contrasts are method minus fixed_5s. Percentile 95% paired intervals resample whole scenes by task, type and renderer, without multiplicity correction.",
+    "confidence uses labeled clips with opposite 1 s and 5 s centered signs. Long-window unanimity requires all separately centered 5 s seeds to have the same strict sign.",
+    "margin_control_rate uses the largest absolute centered 5 s scores at the same coverage among those conflicts. Ties are averaged. This is a retrospective diagnostic, not a selection rule."
+  ]
+}

@@ -2,6 +2,7 @@
 reports/minerva_option2_followup/14_advantage_check/** -text whitespace=cr-at-eol
 
 reports/minerva_option2_followup/15_time_critic_progress/** -text whitespace=cr-at-eol
+reports/minerva_option2_followup/16_multiscale/** -text whitespace=cr-at-eol
 *.sh text eol=lf
 *.sbatch text eol=lf
 *.docx binary

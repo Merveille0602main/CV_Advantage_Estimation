@@ -1,0 +1,21 @@
+{
+  "input_sha256": "2b6dd157df3dc784a2571b97d5234a704c80e0d3ae6a2c38ae6d941c586b45f5",
+  "offsets": [
+    810,
+    811,
+    812,
+    813
+  ],
+  "reps": 10000,
+  "selection": "24 EGL cases, 8 per task, inspected original sign disagreements. No tuning. Not a random sample.",
+  "flips": "Fraction of opposite centered signs among all 6 suffix pairs at fixed seed or 3 seed pairs at fixed suffix. A tie is not a flip. Tie fractions reported separately.",
+  "variance": "Exact decomposition within the observed 4-by-3 grid of centered scores. Shares are ratios of pooled mean squares. No population variance estimates.",
+  "summaries": "Reference cost90 >=0.02 away from group mean for classification. Repeats averaged within clip for sign accuracy, within scene for gain and pair accuracy. Intervals paired stratified by scene for all only.",
+  "single_suffix": "Per-suffix AUROC/AP use group-centered scores. Gain uses all six choices and all scenes. Ties receive half credit in sign/rank accuracy and equal shares in top choice.",
+  "votes": "split_agree counts matching strict signs between halves over 35 paired splits of the 8 reference rounds. A vote is a centered three-network ensemble sign.",
+  "hashes": {
+    "outcomes": "f056966eb5de9ec50f318dc0ba2a7d3afa5bf7c384854a0f458b5f260004ac0a",
+    "frozen": "be20cd238fb15b635e8637abe83ada7ddb069b42aba3759b2f24c83cff0c1e67",
+    "progress": "839b95e47b8f36f8edce1e59114f97fd2b68e2604719f9d23573c11aca020abd"
+  }
+}

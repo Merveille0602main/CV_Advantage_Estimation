@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实验 16 · 多尺度 Advantage 评价</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f5;color:#152b38;font-family:"Segoe UI","Microsoft YaHei",sans-serif;margin:0;line-height:1.65}
+main{max-width:1100px;margin:auto;padding:34px 22px 60px}header{border-top:4px solid #174b55;padding-top:20px}
+strong,b{font-weight:650}h1{font-size:clamp(26px,4vw,38px);line-height:1.27;margin:10px 0}h2{font-size:21px;line-height:1.4;margin:0 0 9px}h3{font-size:17px;margin:18px 0 6px}p{font-size:15px;margin:6px 0 14px;color:#375265}
+small,.sub{font-size:13px;color:#476273}.tag{letter-spacing:2px;font-weight:bold;color:#07665e;font-size:13px}
+section{margin:18px 0;background:#fff;padding:23px;border:1px solid #d9e3df;border-radius:12px}nav,.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:15px 0}
+nav a{font-size:14px;text-decoration:none;color:#146564;margin-right:12px;border-bottom:1px dotted}
+.wrap{overflow:auto;margin:10px 0 12px}table{border-collapse:collapse;min-width:610px;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:9px 11px;border-bottom:1px solid #e0e8e8;text-align:right;white-space:nowrap}
+th{background:#eaf0ef;color:#2c4a5b;font-weight:600}tr>:first-child{text-align:left}td small{display:block;font-size:11px;color:#425965}select,button{background:#fff;color:#154a55;padding:6px 10px;border:1px solid #b5ccc9;border-radius:6px;font:inherit;font-size:14px;cursor:pointer}
+button:hover,button:focus{background:#dbede8}label{font-size:14px}label select{margin-left:5px} .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.summary div{border-left:3px solid #15968b;background:#e7f0ee;padding:10px 18px;font-size:14px}.summary b{display:block;font-size:25px;line-height:1.5;color:#105751}
+.good{background:#e1f1e9;color:#095443}.bad{background:#fbeae1;color:#8a3f20}.muted{color:#71848b}.high{font-weight:700;color:#09594e;background:#d5ede6} .note{background:#fff5e7;color:#754729;padding:10px 12px;font-size:14px;border-radius:6px;margin-top:12px}
+@media(max-width:700px){main{padding:16px 10px}section{padding:15px 12px}.summary{grid-template-columns:1fr;gap:7px}.summary div{padding:7px 12px}.summary b{display:inline;margin-right:10px;font-size:19px}nav{gap:7px}th,td{padding:7px 8px}table{font-size:13px}p{font-size:14px}}
+</style>
+<main><header><div class="tag">MINERVA　 /　 实验 16　 /　 三任务离线评价</div>
+<h1>一段动作，看多久才知道好坏？</h1>
+<p>四个窗口等权平均能让候选排序更稳定。给单条经验标注时，固定五秒的 AUROC 仍然最高。两种方法的平均选中收益尚未分出高下。</p>
+<div class="summary"><div><b>207 段</b>首尾评分方向相反，共 465 段</div><div><b>53 段</b>换后续后判断变化，共 119 段</div><div><b>4.61 个百分点</b>等权较五秒的整体排序提升</div></div></header>
+<nav><a href="#windows">01　参考窗口</a><a href="#repeats">02　重复续跑</a><a href="#blend">03　评分方法</a><a href="#explorer">04　逐场景核对</a></nav>
+<section id="windows"><h2>01　改变评分窗口和参考窗口</h2>
+<p>行是纯成功 TD-5 回看多久，列是希望它识别什么。各单元使用一条经历的原始 Advantage。同一列中的四个窗口使用完全相同的标签。</p>
+<div class="toolbar"><label>任务<select id="scope"></select></label><label>样本<select id="cohort"><option value="available">各列可判样本</option><option value="common_progress">四个进展窗口均可判</option></select></label></div>
+<div id="heat"></div><div class="note">深色代表同列较高值。查看 AP 时请同时看正例占比。进展负例很少，部分列缺少一个类别，显示为横线。最终回报还需满足组内差值门槛。</div></section>
+<section id="repeats"><h2>02　换四条后续，第一名会不会变？</h2>
+<p>同一初态的六个候选执行一秒后，每轮用相同随机种子交给原策略接管。四条新后续两两比较，每个起点有六对。下表覆盖挑选出的 24 个场景，共 144 次比较。方向判断仅覆盖 119 个可分类片段。</p>
+<div id="choices" class="wrap"></div>
+<small>固定一秒不使用任何新增观测，首选不变是必然的。四条后续用于复查稳定性，每个方法单次评分只用其中一条。</small></section>
+<section id="blend"><h2>03　同组筛选与单条标注</h2>
+<div class="toolbar"><label>任务<select id="task"></select></label><label>用法<select id="mode"><option value="">同组六选一</option><option value="single_">单条经验标注</option></select></label></div>
+<div id="methods" class="wrap"></div><p id="caption" class="sub"></p>
+<small>单条标注只用当前经验的分数。同组筛选先减去本组均分，再计算 AUROC 与 AP。排序、选中收益均按同一起点的六候选比较。点估计最高不代表差异可靠。</small></section>
+<section id="explorer"><h2>04　逐场景核对判断和物理进展</h2>
+<p>首行列出数据索引。候选从 0 开始编号。浅绿代表模型与参考方向相同，浅橙代表相反，白色为未过分类门槛或平分。每个窗口的数字为候选相对同组均值的分数，下方为物理观测。</p>
+<div class="toolbar"><label>场景<select id="scene"></select></label><button id="eg1">117　抓住后掉落</button><button id="eg2">021　持续误判</button><button id="eg3">235　两次对两次错</button></div>
+<b id="scene-title"></b><div id="clips" class="wrap"></div><p class="sub" id="explain"></p>
+<small>参考效用取八次独立续跑的 cost90 均值。四个“高、低”依次对应四次新续跑中的五秒判断，表示候选分数高于或低于当轮组内均值。空缺表示未进入重复实验。</small></section>
+<footer class="sub">实验 16 · 超算结果核验版　｜　离线回顾已执行片段。未训练新策略，未评估执行前选动作或实机表现。</footer></main>
+<script>
+const db=/*DATA16*/null;
+const by=id=>document.getElementById(id), tasks={all:"三个任务合计",task_0:"双杯分放",task_5:"双物入篮",task_2:"杯入微波炉并关门"};
+const methods={fixed_1s:"固定 1 秒",fixed_2s:"固定 2 秒",fixed_3s:"固定 3 秒",fixed_5s:"固定 5 秒",equal:"四窗口等权",invvar:"方差倒数",phase:"按起始阶段"};
+const phases={reach_grasp:"接近与抓取",carry:"搬运",lift:"抬升",place:"放置",close_door:"关门"};
+const reasons={bilateral_grasp:"双指夹持",lifted:"持物抬升",stationary:"停滞",approach_only:"仅接近",in_microwave:"杯已入炉",carried_closer:"向目标搬运",in_basket:"放入篮中",no_clear_transition:"证据不足",initial_contact_boundary:"初始接触不确定",placed_on_plate:"已放上盘",door_reach_or_reposition:"靠近门或调整",unsettled_goal:"目标未稳定",door_and_hand_stationary:"门和手均静止",terminal_success:"任务成功",dropped_away_from_goal:"目标外掉落",lowered_over_target:"在目标处下放",different_object_contact:"接触其他物体",closing_door:"关门推进",closed_empty:"空抓",lift_away_from_target:"抬起但远离目标",release_near_goal:"目标附近释放",carried_away:"远离目标"};
+const fmt=(n,k=3)=>n==null||n===""?"—":Number(n).toFixed(k), pct=n=>n==null||n===""?"—":fmt(n*100,1)+"%";
+function table(names,body){return "<table><thead><tr>"+names.map(c=>"<th>"+c+"</th>").join("")+"</tr></thead><tbody>"+body.map(r=>"<tr>"+r.join("")+"</tr>").join("")+"</tbody></table>"}
+function td(x,c=""){return '<td class="'+c+'">'+x+'</td>'}
+const option=(v,s)=>'<option value="'+v+'">'+s+'</option>';
+for (const k of ["scope","task"])by(k).innerHTML=Object.entries(tasks).map(x=>option(...x)).join("");
+function heat(){
+const refs=['progress_20','progress_40','progress_60','progress_100','cost90'],sc=by("scope").value;
+const source=db.mats.filter(r=>r.group===sc&&r.cohort===by("cohort").value);
+const mat=refs.map(ref=>source.filter(r=>r.reference===ref).sort((a,b)=>a.score_h-b.score_h));
+by("heat").innerHTML=["auroc","ap"].map(key=>{
+const body=[0,1,2,3].map((k)=>[td([1,2,3,5][k]+" 秒评分"),...mat.map(col=>{
+const v=col[k][key];if(!v)return td("—","muted");
+const all=col.map(r=>Number(r[key])), min=Math.min(...all), max=Math.max(...all),ratio=max>min?(v-min)/(max-min):0;
+return '<td style="background:rgba(8,136,112,'+(.04+.27*ratio)+');font-weight:'+(+v===max?700:400)+'">'+fmt(v)+'</td>'})]);
+for (let [key,label] of [["n","片段数"],["negative_scenes","负例场景数"],["prevalence","正例占比"]])body.push([td(label),...mat.map(col=>td(key==="prevalence"?pct(col[0][key]):col[0][key],"muted"))]);
+return '<h3>'+key.toUpperCase()+'</h3><div class="wrap">'+table(["评分窗口","1 秒进展","2 秒进展","3 秒进展","5 秒进展","最终回报"],body)+'</div>'}).join("")}
+function scores(){
+const data=db.methods.filter(r=>r.group===by('task').value),m=by('mode').value;
+const keys=m?[m+'auroc',m+'ap']:['auroc','ap','acc','strong','gain'];
+const header=m?['方法','单段 AUROC','单段 AP']:['方法','组内 AUROC','组内 AP','排序','大差距排序','选中收益'];
+by('methods').innerHTML=table(header,data.map(r=>[td(methods[r.method]),...keys.map(k=>td(['acc','strong'].includes(k)?pct(r[k]):fmt(r[k],k==='gain'?5:3),+r[k]===Math.max(...data.map(d=>+d[k]))?'high':''))]));
+by('caption').textContent='共 '+data[0].n+' 个场景，分类纳入 '+data[0].rows+' 个片段，正例 '+data[0].pos+' 个。大差距排序只比较参考效用相差至少 0.02 的候选。'}
+by('choices').innerHTML=table(['方法','更换第一名','判断方向反转','判断正确率','平均选中收益'], db.stable.map(r=>[td(methods[r.method]),td(pct(r.top_switch)),td(pct(r.signed_flip)),td(pct(r.correct)),td(fmt(r.gain,5))]));
+by("scene").innerHTML=Object.entries(db.scenes).map(([id,s])=>option(id,id.padStart(3,"0")+"　"+tasks["task_"+s.task])).join("");
+function scene(id){
+if(id)by('scene').value=id;id=by('scene').value;const s=db.scenes[id];
+by("scene-title").textContent=tasks["task_"+s.task]+"　·　第 "+s.frame+" 步分叉　·　"+phases[s.phase];
+by("clips").innerHTML=table(["候选","1 秒","2 秒","3 秒","5 秒","参考效用","四次新判断"],s.clips.map(c=>[td(c.j),...c.u.map((v,k)=>td(fmt(v,4)+"<small>"+reasons[c.phy[k]]+"</small>",c.label[k]==="C"?"good":c.label[k]==="E"?"bad":"")),td(fmt(c.cost,4)+"<small>成功 "+c.ok+" 次</small>"),td(c.votes?c.votes.map(v=>v===1?'高':v===-1?'低':'平').join("　"):'—')]));
+by("explain").textContent=({117:"候选 1 首秒看似抓稳，第二秒发生目标外掉落。候选 0 在第五秒已经持物抬升，八次参考续跑都成功。",21:"候选 0 和 3 八次都成功。候选 0 在四次新续跑中都被正确识别为高于组均值，候选 3 则四次都被低估。",235:"候选 2 八次参考续跑均成功，但在四次新后续中，五秒分数两次高于组均值，两次低于组均值。"})[id]||""}
+for (let k of ['scope','cohort'])by(k).onchange=heat;
+for(let k of ['task','mode'])by(k).onchange=scores;
+by("scene").onchange=()=>scene();[117,21,235].forEach((v,i)=>by("eg"+(i+1)).onclick=()=>scene(String(v)));
+heat();scores();scene('117');
+</script></html>
